@@ -83,6 +83,21 @@
   .panel { padding: 22px 0 40px; }
   .panel:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
   .js .panel[hidden] { display: none; }
+  .panel.secret[hidden], .tab[hidden] { display: none; }
+  .tab.secret small { color: var(--accent-text); font-weight: 600; }
+
+  /* uncle's letter */
+  .letter { max-width: 780px; }
+  .letter .body { padding: 22px 24px; border-left: 4px solid var(--accent); }
+  .letter p { font-size: 16.5px; line-height: 1.65; margin: 0 0 14px; }
+  .letter h4 { margin: 22px 0 8px; font-family: var(--font-head); font-weight: 700; font-size: 22px; text-transform: uppercase; letter-spacing: .03em; }
+  .letter ol { margin: 0 0 14px; padding-left: 22px; }
+  .letter ol li { font-size: 16.5px; line-height: 1.6; margin-bottom: 14px; padding-left: 4px; }
+  .letter ol li strong { display: block; font-family: var(--font-head); font-size: 20px; letter-spacing: .02em; text-transform: uppercase; }
+  .challenge { background: var(--row-hi); border: 1px solid #fbcfe8; border-radius: 4px; padding: 14px 16px; margin: 6px 0 18px; }
+  .challenge p { margin: 0; }
+  .letter .sign { margin: 4px 0 0; font-family: var(--font-head); font-weight: 700; font-size: 28px; text-transform: uppercase; }
+  .letter .dated { font-size: 13px; color: var(--ink-2); margin: 14px 0 0; }
   .panel-title { margin: 0 0 14px; font-family: var(--font-head); font-weight: 700; font-size: 32px; line-height: 1.1; text-transform: uppercase; display: flex; gap: 4px 14px; align-items: baseline; flex-wrap: wrap; }
   .panel-title span { font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--ink-2); text-transform: none; }
 
@@ -212,6 +227,9 @@
       </button>
       <button class="tab" role="tab" id="tab-winter" type="button" aria-controls="panel-winter" aria-selected="false" data-hash="winter-2026">
         <strong>Winter 2026</strong><small>U10 Boys &middot; Divisions 4 &amp; 3</small>
+      </button>
+      <button class="tab secret" role="tab" id="tab-uncle" type="button" aria-controls="panel-uncle" aria-selected="false" data-hash="uncle" data-secret hidden>
+        <strong>Uncle&rsquo;s Corner</strong><small>Just for Luca</small>
       </button>
     </div>
   </div>
@@ -540,6 +558,46 @@
     </div>
   </section>
 
+  <!-- ============ UNCLE'S CORNER (hidden tab) ============
+       Opens at #uncle, or by typing the word "uncle" anywhere on the page.
+       Everything between the <section> tags below is a draft written for the uncle:
+       edit the wording freely. The stats quoted are as of 12 Dec 2026 (after Division 3 Round 6). -->
+  <section class="panel secret" id="panel-uncle" role="tabpanel" aria-labelledby="tab-uncle" tabindex="0" hidden>
+    <h2 class="panel-title">Uncle&rsquo;s Corner <span>A message just for Luca</span></h2>
+
+    <div class="card letter">
+      <h3>Hey Luca</h3>
+      <div class="body">
+        <p>I&rsquo;ve been following your games and checking the stats, and I&rsquo;m really proud of you. Moving up to the U12s means playing against bigger, older kids, and you&rsquo;ve handled it. Your last three games were 5, 13 and 14 points, and that 14 is your best of the summer. You have the most points of anyone in Division 3 right now, and you made your first three-pointer. That doesn&rsquo;t happen by accident.</p>
+
+        <h4>What I love watching</h4>
+        <ul class="notes">
+          <li><strong>You keep playing when it&rsquo;s tough.</strong> Back in Winter you scored all 7 of your team&rsquo;s points in a hard game, and you finished as the top scorer in Division 3.</li>
+          <li><strong>You bounce back.</strong> Your first U12 game was a 52&ndash;23 loss, and the team won the next two. You scored 8 and 4 in those wins.</li>
+          <li><strong>You&rsquo;re getting better.</strong> You&rsquo;ve moved up an age group, and your scoring is climbing again.</li>
+        </ul>
+
+        <h4>Three things to work on</h4>
+        <ol>
+          <li><strong>Defend with your feet, not your hands</strong>
+            Fouls are the one stat I&rsquo;d like to see come down: 3 in your first three Division 3 games, then 8 in the last three, including 4 in the 12 Dec game. Foul trouble means time on the bench, and your team needs you on the floor. Keep your hands up and out of the way, slide your feet to stay between your player and the basket, and make them take the harder shot.</li>
+          <li><strong>Make the pass when two defenders come at you</strong>
+            Leon, Xavier and Kai have each scored 30+ points in Division 3. When two kids jump on you, find them. A pass that leads to a basket helps the team as much as scoring yourself, and it makes defenders guard everyone, which gives you more room.</li>
+          <li><strong>Finish the close ones</strong>
+            Your three Division 3 losses were by 2, 4 and 4 points. That&rsquo;s only a couple of shots or free throws. Do your free throws the same way every time: same breath, same bounce, same follow-through. In the last few minutes, box out, take good shots, and don&rsquo;t gamble for steals (that&rsquo;s how fouls happen).</li>
+          </ol>
+
+        <div class="challenge">
+          <p><strong>Your challenge for the next game:</strong> 3 fouls or fewer, and one pass that sets up a teammate&rsquo;s basket. Don&rsquo;t worry about your points. I&rsquo;ll be watching for the other two.</p>
+        </div>
+
+        <p>Win or lose, shake hands, thank the ref, thank your Coach and your teammates, and have fun. Players who love the game improve the fastest. Keep going. I&rsquo;m in your corner.</p>
+        <p class="sign">Your Uncle</p>
+        <p class="dated">Written 12 Dec 2026, after Round 6 of Division 3.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-foot">
@@ -555,8 +613,13 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   if (!tabs.length) return;
 
+  function visibleTabs() {
+    return tabs.filter(function (t) { return !t.hidden; });
+  }
+
   function show(tab, opts) {
     opts = opts || {};
+    tab.hidden = false;
     tabs.forEach(function (t) {
       var on = t === tab;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -579,14 +642,16 @@
     return null;
   }
 
-  tabs.forEach(function (t, i) {
+  tabs.forEach(function (t) {
     t.addEventListener('click', function () { show(t, { hash: true }); });
     t.addEventListener('keydown', function (e) {
+      var vt = visibleTabs();
+      var i = vt.indexOf(t);
       var next = null;
-      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
-      else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (e.key === 'Home') next = tabs[0];
-      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (e.key === 'ArrowRight') next = vt[(i + 1) % vt.length];
+      else if (e.key === 'ArrowLeft') next = vt[(i - 1 + vt.length) % vt.length];
+      else if (e.key === 'Home') next = vt[0];
+      else if (e.key === 'End') next = vt[vt.length - 1];
       if (next) { e.preventDefault(); show(next, { focus: true, hash: true }); }
     });
   });
@@ -594,6 +659,20 @@
   window.addEventListener('hashchange', function () {
     var t = fromHash();
     if (t) show(t);
+  });
+
+  // Easter egg: typing "uncle" anywhere on the page opens the hidden tab.
+  var typed = '';
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    typed = (typed + e.key.toLowerCase()).slice(-5);
+    if (typed === 'uncle') {
+      var secret = document.getElementById('tab-uncle');
+      if (secret) { show(secret, { hash: true }); window.scrollTo(0, 0); }
+      typed = '';
+    }
   });
 
   show(fromHash() || tabs[0]);
